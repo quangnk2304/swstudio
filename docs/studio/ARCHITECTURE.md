@@ -42,7 +42,7 @@ ai-software-studio/
 ├── README.md, AGENTS.md, CLAUDE.md, LICENSE
 ├── docs/
 │   ├── studio/   SPEC.md, ARCHITECTURE.md, DECISIONS.md, BACKLOG.md
-│   └── guides/   GETTING_STARTED.md, lean-flow-example.md
+│   └── guides/   GETTING_STARTED.md, lean-flow-example.md, vi-du-cho-nguoi-moi.md
 ├── src/
 │   ├── cli/
 │   │   ├── index.ts          bin entry: runCli(argv, nodeIO())

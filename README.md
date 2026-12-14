@@ -39,13 +39,31 @@ swstudio config set language en
 
 ## First project
 
+1. In Claude Desktop, open the **Code** tab on your projects folder (`~/Projects`) and ask:
+
+   > Use `swstudio new` to create a project named "Cafe Spot" with the `software` workflow. Idea: find quiet cafes to work from.
+
+2. Open a **new session in the project folder** (`~/Projects/cafe-spot`) and ask:
+
+   > Start the current stage of this project.
+
+The second session matters: the studio's rules and gate approvals work only when Claude is opened in the project folder.
+
+Or from a terminal:
+
 ```bash
 swstudio new --workflow software --name "Cafe Spot" --input idea="Find quiet cafes to work from"
 cd ~/Projects/cafe-spot
 swstudio work
 ```
 
-`swstudio work` opens a Claude session on the current stage. See [Getting Started](docs/guides/GETTING_STARTED.md), or the [example flow in Vietnamese](docs/guides/lean-flow-example.md).
+`swstudio work` opens Claude Desktop with the prompt filled in; press send. Use `swstudio work --terminal` for Claude Code in the terminal.
+
+Next:
+
+- [Beginner walkthrough, in Vietnamese](docs/guides/vi-du-cho-nguoi-moi.md): one project from idea to release (*người mới bắt đầu ở đây*)
+- [Getting Started](docs/guides/GETTING_STARTED.md): configuration and commands
+- [Detailed example flow, in Vietnamese](docs/guides/lean-flow-example.md)
 
 ## Good to know
 
