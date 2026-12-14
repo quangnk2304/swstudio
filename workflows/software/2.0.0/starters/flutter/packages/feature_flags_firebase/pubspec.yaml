@@ -1,0 +1,21 @@
+name: feature_flags_firebase
+description: Firebase Remote Config implementation of RemoteFlagSource.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  feature_flags:
+    path: ../feature_flags
+  firebase_remote_config: ^7.0.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.5
+  very_good_analysis: ^11.0.0

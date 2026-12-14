@@ -1,0 +1,44 @@
+import 'package:core_ui/core_ui.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:l10n/l10n.dart';
+{{#detail}}import 'package:{{name.snakeCase()}}/src/{{name.snakeCase()}}_module.dart';
+{{/detail}}import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_bloc.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_event.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_state.dart';
+
+class {{entity.pascalCase()}}ListPage extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<{{entity.pascalCase()}}ListBloc>()..add(const {{entity.pascalCase()}}ListEvent.requested()),
+    child: Scaffold(
+      appBar: AppBar(title: Text(context.l10n.{{name.snakeCase()}}_title)),
+      body: BlocBuilder<{{entity.pascalCase()}}ListBloc, {{entity.pascalCase()}}ListState>(
+        builder: (context, state) => switch (state.status) {
+          LoadStatus.initial || LoadStatus.loading => const LoadingView(),
+          LoadStatus.failure => ErrorView.failure(
+            state.failure!,
+            onRetry: () => context.read<{{entity.pascalCase()}}ListBloc>().add(
+              const {{entity.pascalCase()}}ListEvent.requested(),
+            ),
+          ),
+          LoadStatus.ready when state.items.isEmpty => const EmptyView(),
+          LoadStatus.ready => ListView(
+            children: [
+              for (final item in state.items)
+                ListTile(
+                  key: Key('{{name.snakeCase()}}_item_${item.id}'),
+                  title: Text(item.title),
+{{#detail}}                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push({{name.pascalCase()}}Routes.detail(item.id)),
+{{/detail}}                ),
+            ],
+          ),
+        },
+      ),
+    ),
+  );
+}

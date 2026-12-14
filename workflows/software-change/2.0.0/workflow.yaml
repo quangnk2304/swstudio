@@ -1,0 +1,222 @@
+# Software Change workflow 2.0.0 (D-112): the next milestone, or any feature or small change, after the product's release.
+# Every artifact lives in docs/changes/{change}/ ({change} is the change id, bound by the engine); spec changes go to
+# docs/changes/{change}/spec-delta/ and reach docs/spec/ only at `release`, the last stage, so the release tag holds the
+# closed change. Started by `swstudio change new` (profiles feature and small). Three Human Gates: change-scope, accept, release.
+id: software-change
+name: Software Change
+version: 2.0.0
+schema_version: 1
+requires: swstudio >=0.5
+kind: change
+description: The next milestone or one change to a released product, as deltas against the living spec in docs/spec/.
+initial_stage: scope
+trace:
+  requirements: "docs/changes/{change}/spec-delta/requirements.md"
+  tasks: "docs/changes/{change}/tasks.md"
+# A change's design delta mirrors docs/spec/design (D-109); `release` merges it.
+design_delta: "docs/changes/{change}/spec-delta/design"
+# Design tools the Human may pick per project (D-107); each has an adapter skill in Claude Code.
+design_providers:
+  - id: claude-design
+    skill: swstudio-design-claude
+    description: Design System and Design artifacts on claude.ai, commented from the phone; designs leave the machine.
+  - id: stitch
+    skill: swstudio-design-stitch
+    description: The Human designs in Google Stitch; exported through a connected Stitch MCP or by hand; designs leave the machine.
+  - id: local-model
+    skill: swstudio-design-local
+    description: A model on this machine draws every screen and state with a workflow kit; redraws cost no Claude tokens; nothing leaves the machine.
+  - id: manual
+    skill: swstudio-design-manual
+    description: The Human brings tokens and screen images from any tool; nothing leaves the machine.
+stages:
+  - id: scope
+    name: Scope
+    purpose: Record the request, its scope and the REQ/SEC delta, and whether it changes the app's architecture.
+    agent: product
+    instruction: instructions/scope.md
+    context:
+      - docs/product/brief.md
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+    outputs:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/spec-delta/requirements.md"
+    checks:
+      docs/changes/{change}/scope.md:
+        summary_max_lines: 30
+        decision_lines: true
+      docs/changes/{change}/spec-delta/requirements.md:
+        summary_max_lines: 30
+        decision_lines: true
+        ids:
+          - REQ
+    next: design-delta
+
+  - id: design-delta
+    name: Design Delta
+    purpose: Design the new or changed screens in every state with the design provider, or record Skipped; then the Human approves scope and design together.
+    agent: designer
+    instruction: instructions/design-delta.md
+    context:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/spec-delta/requirements.md"
+      - docs/spec/design/design.md
+      - docs/spec/design/design-reference.yaml
+    requires:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/spec-delta/requirements.md"
+    # The change-scope gate also covers the scope stage before it (D-112): the Human reviews scope and design together.
+    outputs:
+      - "docs/changes/{change}/design.md"
+    checks:
+      docs/changes/{change}/design.md:
+        summary_max_lines: 30
+        decision_lines: true
+    gate:
+      id: change-scope
+      required: true
+      checklist:
+        - The delta changes only what the request (or milestone) needs
+        - Every new or changed REQ/SEC is testable
+        - If the scope says it changes the architecture, you agree with that change
+        - Design Skipped for a good reason, or every new screen has all its states
+    next: plan
+
+  - id: plan
+    name: Plan
+    purpose: Write the technical delta when the scope needs one, and break the change into tasks tied to the REQ/SEC delta.
+    agent: architect
+    instruction: instructions/plan.md
+    context:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/spec-delta/requirements.md"
+      - "docs/changes/{change}/design.md"
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+    requires:
+      - "docs/changes/{change}/spec-delta/requirements.md"
+    outputs:
+      - "docs/changes/{change}/tasks.md"
+    checks:
+      docs/changes/{change}/tasks.md:
+        summary_max_lines: 30
+        decision_lines: true
+        ids:
+          - REQ
+    next: build
+
+  - id: build
+    name: Build
+    purpose: Implement the tasks test-first, one commit per task.
+    agent: implementer
+    instruction: instructions/build.md
+    context:
+      - "docs/changes/{change}/tasks.md"
+      - "docs/changes/{change}/design.md"
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+    requires:
+      - "docs/changes/{change}/tasks.md"
+    outputs:
+      - "docs/changes/{change}/build-report.md"
+    checks:
+      docs/changes/{change}/build-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+    next: verify
+
+  - id: verify
+    name: Verify
+    purpose: Check the change, review its quality, and run a regression over the whole living spec.
+    agent: qa
+    instruction: instructions/verify.md
+    context:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/tasks.md"
+      - "docs/changes/{change}/build-report.md"
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+    requires:
+      - "docs/changes/{change}/build-report.md"
+    outputs:
+      - "docs/changes/{change}/validation-report.md"
+    checks:
+      docs/changes/{change}/validation-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+    next: security
+
+  - id: security
+    name: Security
+    purpose: Audit the change read-only (new data, inputs, permissions, dependencies, threats), by an agent that did not build or test it.
+    agent: security-auditor
+    instruction: instructions/security.md
+    context:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/spec-delta/requirements.md"
+      - "docs/changes/{change}/build-report.md"
+      - "docs/changes/{change}/validation-report.md"
+      - docs/spec/tech.md
+    requires:
+      - "docs/changes/{change}/validation-report.md"
+    outputs:
+      - "docs/changes/{change}/security-report.md"
+    checks:
+      docs/changes/{change}/security-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+    next: accept
+
+  - id: accept
+    name: Accept
+    purpose: Get a real build of the change to the Human, who tries it and accepts or asks for fixes.
+    agent: release-engineer
+    instruction: instructions/accept.md
+    context:
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/validation-report.md"
+      - "docs/changes/{change}/security-report.md"
+      - docs/spec/tech.md
+    requires:
+      - "docs/changes/{change}/security-report.md"
+    outputs:
+      - "docs/changes/{change}/acceptance.md"
+    checks:
+      docs/changes/{change}/acceptance.md:
+        summary_max_lines: 30
+        decision_lines: true
+    gate:
+      id: accept
+      required: true
+      checklist:
+        - You tried a real build of the change
+        - No open must-fix or critical/high security finding you have not accepted
+    next: release
+
+  - id: release
+    name: Release
+    purpose: Merge the spec delta into docs/spec/, prepare version, changelog and store texts, and name the next milestone.
+    agent: release-engineer
+    instruction: instructions/release.md
+    context:
+      - docs/product/brief.md
+      - "docs/changes/{change}/scope.md"
+      - "docs/changes/{change}/acceptance.md"
+      - docs/spec/requirements.md
+    requires:
+      - "docs/changes/{change}/acceptance.md"
+    outputs:
+      - "docs/changes/{change}/release-notes.md"
+    checks:
+      docs/changes/{change}/release-notes.md:
+        summary_max_lines: 30
+        decision_lines: true
+    gate:
+      id: release
+      required: true
+      checklist:
+        - The spec delta is merged into docs/spec/ and nothing else there changed
+        - The version and changelog are right; store texts if it goes public
+        - You delivered it yourself (TestFlight, store, deploy)

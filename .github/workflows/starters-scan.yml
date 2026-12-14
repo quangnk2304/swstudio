@@ -1,0 +1,51 @@
+# Weekly scan of the bundled starters (UPGRADE_PLAN P5, D-070): known vulnerabilities in their dependencies and the
+# minimum SDK the Flutter starter enforces (the eMudhra lesson). Findings open an issue; nothing is changed.
+name: Starters scan
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    env:
+      OSV_SCANNER_VERSION: v2.7.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install osv-scanner (pinned)
+        run: |
+          curl -fsSL -o osv-scanner "https://github.com/google/osv-scanner/releases/download/${OSV_SCANNER_VERSION}/osv-scanner_linux_amd64"
+          chmod +x osv-scanner
+      - name: Scan every starter
+        id: osv
+        run: |
+          set +e
+          ./osv-scanner --recursive workflows/software/1.0.0/starters > osv.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat osv.txt
+      - name: Minimum Flutter SDK
+        id: sdk
+        run: |
+          if grep -q 'flutter: ">=3.47.8"' workflows/software/1.0.0/starters/flutter/pubspec.yaml; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Open an issue on findings
+        if: steps.osv.outputs.code != '0' || steps.sdk.outputs.ok != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The weekly starters scan found problems (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo
+            echo "- osv-scanner exit code: ${{ steps.osv.outputs.code }}"
+            echo "- Flutter minimum SDK (>=3.47.8) enforced: ${{ steps.sdk.outputs.ok }}"
+            echo
+            echo '```'
+            tail -n 80 osv.txt
+            echo '```'
+          } > body.md
+          gh issue create --title "Starters scan: findings $(date +%F)" --body-file body.md

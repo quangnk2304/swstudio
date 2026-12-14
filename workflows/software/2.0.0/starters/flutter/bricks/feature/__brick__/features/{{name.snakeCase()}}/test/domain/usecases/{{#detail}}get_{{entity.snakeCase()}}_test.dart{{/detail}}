@@ -1,0 +1,26 @@
+import 'package:core/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}.dart';
+
+import '../../mocks.dart';
+
+void main() {
+  late Mock{{entity.pascalCase()}}Repository repo;
+
+  setUp(() => repo = Mock{{entity.pascalCase()}}Repository());
+
+  test('delegates to repository', () async {
+    when(() => repo.getById('1')).thenAnswer((_) async => const Ok(sample));
+    expect(await Get{{entity.pascalCase()}}(repo)('1'), const Ok(sample));
+  });
+
+  test('rejects an empty id without calling the repository', () async {
+    final r = await Get{{entity.pascalCase()}}(repo)(' ');
+    expect(
+      r.fold((f) => f, (_) => null),
+      isA<ValidationFailure>().having((f) => f.code, 'code', Get{{entity.pascalCase()}}.emptyId),
+    );
+    verifyZeroInteractions(repo);
+  });
+}

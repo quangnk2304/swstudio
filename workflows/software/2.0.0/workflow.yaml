@@ -1,0 +1,319 @@
+# Software Development workflow 2.0.0 (D-112): lean, spec-driven. Breadth first, depth per milestone: the whole app is
+# mapped and its architecture decided up front; detailed requirements, screens and tasks are written for one milestone
+# (M1 here, the next ones as changes). The living spec lives in docs/spec/; process records in docs/product and docs/execution.
+# `context` lists the project files the Prompt Package includes; it defaults to `requires`.
+# No default platform, technology, backend, design provider or AI provider: those are project decisions.
+id: software
+name: Software Development
+version: 2.0.0
+schema_version: 1
+requires: swstudio >=0.5
+description: From idea to a running app, milestone by milestone, with the whole app mapped first and three Human Gates before code.
+initial_stage: idea
+
+# After the release gate, `swstudio change new` opens the next milestone (or any change) with the workflow of its profile.
+changes:
+  after_gate: release
+  profiles:
+    feature: software-change@2.0.0
+    small: software-change@2.0.0
+    hotfix: software-hotfix@2.0.0
+
+# `swstudio check`: runs the commands in `commands` once their gate is approved; checks code and tokens against `tokens`.
+spec_files:
+  commands: docs/spec/commands.yaml
+  tokens: docs/spec/design/tokens.json
+
+# `swstudio check trace`: every REQ/SEC id in the requirements has a task and an acceptance test in tasks.md.
+trace:
+  requirements: docs/spec/requirements.md
+  tasks: docs/execution/tasks.md
+
+bootstrap:
+  inputs:
+    - id: idea
+      label: Describe your software idea
+      required: true
+      artifact: docs/product/idea.md
+    # Optional context, written into the same idea.md as "## <label>" sections. Leave blank if unknown.
+    - id: decided
+      label: Decisions already made (platform, technology, pricing), if any
+      required: false
+      artifact: docs/product/idea.md
+    - id: target-users
+      label: Target users (if you already know)
+      required: false
+      artifact: docs/product/idea.md
+    - id: market
+      label: Market, country or language
+      required: false
+      artifact: docs/product/idea.md
+    - id: constraints
+      label: Your constraints (time, budget, skills)
+      required: false
+      artifact: docs/product/idea.md
+
+# Design tools the Human may pick per project (D-107); each has an adapter skill in Claude Code.
+design_providers:
+  - id: claude-design
+    skill: swstudio-design-claude
+    description: Design System and Design artifacts on claude.ai, commented from the phone; designs leave the machine.
+  - id: stitch
+    skill: swstudio-design-stitch
+    description: The Human designs in Google Stitch; exported through a connected Stitch MCP or by hand; designs leave the machine.
+  - id: local-model
+    skill: swstudio-design-local
+    description: A model on this machine draws every screen and state with a workflow kit; redraws cost no Claude tokens; nothing leaves the machine.
+  - id: manual
+    skill: swstudio-design-manual
+    description: The Human brings tokens and screen images from any tool; nothing leaves the machine.
+
+stages:
+  - id: idea
+    name: Idea
+    purpose: Capture the product idea and any decisions already made, in the Human's own words.
+    outputs:
+      - docs/product/idea.md
+    next: brief
+
+  - id: brief
+    name: Brief
+    purpose: Research the market lightly, state the differentiator, and place every feature of the idea in a milestone.
+    agent: researcher
+    instruction: instructions/brief.md
+    requires:
+      - docs/product/idea.md
+    outputs:
+      - docs/product/brief.md
+    gate:
+      id: scope
+      required: true
+      checklist:
+        - Every feature of idea.md is in a milestone (M1, M2, …); none is dropped silently
+        - M1 is the core of the idea and can be tried on a real device
+        - Claims rest on sources; the success signals have targets
+    next: requirements
+    checks:
+      docs/product/brief.md:
+        summary_max_lines: 30
+        decision_lines: true
+        min_links: 3
+
+  - id: requirements
+    name: Requirements
+    purpose: Map the whole app (features, data, privacy, numbers) and write M1's requirements as REQ/SEC ids.
+    agent: product
+    instruction: instructions/requirements.md
+    context:
+      - docs/product/idea.md
+      - docs/product/brief.md
+    requires:
+      - docs/product/brief.md
+    outputs:
+      - docs/spec/requirements.md
+    next: tech
+    checks:
+      docs/spec/requirements.md:
+        summary_max_lines: 30
+        decision_lines: true
+        ids:
+          - REQ
+          - SEC
+
+  - id: tech
+    name: Tech
+    purpose: Decide platform, technology, backend and the architecture of the whole app, and the project commands.
+    agent: architect
+    instruction: instructions/tech.md
+    context:
+      - docs/product/idea.md
+      - docs/product/brief.md
+      - docs/spec/requirements.md
+    requires:
+      - docs/spec/requirements.md
+    outputs:
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+    gate:
+      id: spec
+      required: true
+      checklist:
+        - The app map covers every milestone; M1's REQ/SEC are testable and stay in M1
+        - Decisions already made in idea.md are kept; anything new is justified
+        - The architecture carries every milestone, not only M1
+        - commands.yaml has test, lint and build for every platform
+    next: design
+    checks:
+      docs/spec/tech.md:
+        summary_max_lines: 30
+        decision_lines: true
+
+  - id: design
+    name: Design
+    purpose: Define the design system and navigation of the whole app, and design every M1 screen in every state.
+    agent: designer
+    instruction: instructions/design.md
+    context:
+      - docs/product/brief.md
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+    requires:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+    outputs:
+      - docs/spec/design/design.md
+      - docs/spec/design/tokens.json
+      - docs/spec/design/design-reference.yaml
+    gate:
+      id: design
+      required: true
+      checklist:
+        - The navigation and screen list cover every milestone
+        - Every M1 screen exists in every state (loading, empty, error, offline)
+        - Screens use only the design system tokens and components
+    next: plan
+    checks:
+      docs/spec/design/design.md:
+        summary_max_lines: 30
+        decision_lines: true
+
+  - id: plan
+    name: Plan
+    purpose: Break M1 into small tasks, each tied to REQ/SEC ids and their acceptance tests.
+    agent: architect
+    instruction: instructions/plan.md
+    context:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+      - docs/spec/design/design.md
+    requires:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+    outputs:
+      - docs/execution/tasks.md
+    next: build
+    checks:
+      docs/execution/tasks.md:
+        summary_max_lines: 30
+        decision_lines: true
+        ids:
+          - REQ
+
+  - id: build
+    name: Build
+    purpose: Build M1 task by task, acceptance tests first, from a matching starter when available.
+    agent: implementer
+    instruction: instructions/build.md
+    context:
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+      - docs/spec/design/design.md
+      - docs/spec/design/tokens.json
+      - docs/execution/tasks.md
+    requires:
+      - docs/execution/tasks.md
+      - docs/spec/commands.yaml
+    outputs:
+      - docs/execution/build-report.md
+    next: verify
+    checks:
+      docs/execution/build-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+
+  - id: verify
+    name: Verify
+    purpose: Run the project checks, test against the spec, and review quality.
+    agent: qa
+    instruction: instructions/verify.md
+    context:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+      - docs/execution/tasks.md
+      - docs/execution/build-report.md
+      - docs/spec/design/design-reference.yaml
+    requires:
+      - docs/execution/build-report.md
+    outputs:
+      - docs/execution/validation-report.md
+    next: security
+    checks:
+      docs/execution/validation-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+
+  - id: security
+    name: Security
+    purpose: Audit M1 read-only against the threats and SEC requirements, by an agent that did not build or test it.
+    agent: security-auditor
+    instruction: instructions/security.md
+    context:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+      - docs/execution/build-report.md
+      - docs/execution/validation-report.md
+    requires:
+      - docs/execution/validation-report.md
+    outputs:
+      - docs/execution/security-report.md
+    next: accept
+    checks:
+      docs/execution/security-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+
+  - id: accept
+    name: Accept
+    purpose: Get a real M1 build to the Human, who tries it and accepts or asks for fixes.
+    agent: release-engineer
+    instruction: instructions/accept.md
+    context:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/execution/validation-report.md
+      - docs/execution/security-report.md
+    requires:
+      - docs/execution/security-report.md
+    outputs:
+      - docs/execution/acceptance.md
+    gate:
+      id: accept
+      required: true
+      checklist:
+        - You tried a real build on every approved platform
+        - No open must-fix or critical/high security finding you have not accepted
+    next: ship
+    checks:
+      docs/execution/acceptance.md:
+        summary_max_lines: 30
+        decision_lines: true
+
+  - id: ship
+    name: Ship
+    purpose: Version, changelog and delivery of M1 to testers or the store; legal and store texts when it goes public.
+    agent: release-engineer
+    instruction: instructions/ship.md
+    context:
+      - docs/product/brief.md
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+      - docs/execution/acceptance.md
+    requires:
+      - docs/execution/acceptance.md
+    outputs:
+      - docs/execution/release-checklist.md
+    gate:
+      id: release
+      required: true
+      checklist:
+        - Every checklist item is done or consciously deferred
+        - If it goes public, the privacy policy and store forms match the SEC requirements
+        - You delivered it yourself (TestFlight, store, deploy)
+    checks:
+      docs/execution/release-checklist.md:
+        summary_max_lines: 30
+        decision_lines: true

@@ -1,0 +1,147 @@
+{
+  "@@locale": "en",
+  "common_retry": "Retry",
+  "@common_retry": {
+    "description": "Button to repeat a failed action"
+  },
+  "common_cancel": "Cancel",
+  "@common_cancel": {
+    "description": "Generic cancel button"
+  },
+  "common_save": "Save",
+  "@common_save": {
+    "description": "Generic save button"
+  },
+  "common_loading": "Loading…",
+  "@common_loading": {
+    "description": "Accessibility label while content loads"
+  },
+  "common_empty": "Nothing here yet",
+  "@common_empty": {
+    "description": "Shown when a list has no items"
+  },
+  "error_generic": "Something went wrong. Please try again.",
+  "@error_generic": {
+    "description": "Fallback error message"
+  },
+  "error_network": "No internet connection.",
+  "@error_network": {
+    "description": "Shown on NetworkFailure"
+  },
+  "error_unauthorized": "Your session has expired. Please sign in again.",
+  "@error_unauthorized": {
+    "description": "Shown on UnauthorizedFailure"
+  },
+  "error_not_found": "Page not found",
+  "@error_not_found": {
+    "description": "Shown for an unknown route or a disabled feature"
+  },
+  "auth_login_title": "Sign in",
+  "@auth_login_title": {
+    "description": "Login page title"
+  },
+  "auth_email": "Email",
+  "@auth_email": {
+    "description": "Email field label"
+  },
+  "auth_password": "Password",
+  "@auth_password": {
+    "description": "Password field label"
+  },
+  "auth_sign_in": "Sign in",
+  "@auth_sign_in": {
+    "description": "Submit login button"
+  },
+  "auth_invalid_email": "Enter a valid email",
+  "@auth_invalid_email": {
+    "description": "Email validation error"
+  },
+  "auth_password_required": "Enter your password",
+  "@auth_password_required": {
+    "description": "Password validation error"
+  },
+  "auth_invalid_credentials": "Wrong email or password",
+  "@auth_invalid_credentials": {
+    "description": "Login rejected by server"
+  },
+  "auth_mock_hint": "Mock API: any email, password \"password\"",
+  "@auth_mock_hint": {
+    "description": "Hint shown when the fake auth API is on"
+  },
+  "auth_account_title": "Account",
+  "@auth_account_title": {
+    "description": "Account page title and nav label"
+  },
+  "auth_sign_out": "Sign out",
+  "@auth_sign_out": {
+    "description": "Logout button"
+  },
+  "home_menu": "Menu",
+  "@home_menu": {
+    "description": "Home section header for feature entries"
+  },
+  "settings_title": "Settings",
+  "@settings_title": {
+    "description": "Settings page title and nav label"
+  },
+  "settings_theme": "Theme",
+  "@settings_theme": {
+    "description": "Theme section header"
+  },
+  "settings_theme_system": "System",
+  "@settings_theme_system": {
+    "description": "Follow device theme"
+  },
+  "settings_theme_light": "Light",
+  "@settings_theme_light": {
+    "description": "Light theme"
+  },
+  "settings_theme_dark": "Dark",
+  "@settings_theme_dark": {
+    "description": "Dark theme"
+  },
+  "settings_language": "Language",
+  "@settings_language": {
+    "description": "Language section header"
+  },
+  "settings_language_system": "System",
+  "@settings_language_system": {
+    "description": "Follow device language"
+  },
+  "settings_feature_flags": "Feature flags",
+  "@settings_feature_flags": {
+    "description": "Link to the debug flag menu (non-prod)"
+  },
+  "example_crud_title": "Todos",
+  "@example_crud_title": {
+    "description": "Example CRUD page title and nav label"
+  },
+  "example_crud_add": "Add",
+  "@example_crud_add": {
+    "description": "Add todo button"
+  },
+  "example_crud_new_hint": "What needs doing?",
+  "@example_crud_new_hint": {
+    "description": "Hint in the new todo field"
+  },
+  "example_crud_title_required": "Title is required",
+  "@example_crud_title_required": {
+    "description": "Validation for empty todo title"
+  },
+  "error_startup": "The app could not start. Please try again.",
+  "@error_startup": {
+    "description": "Shown when app startup fails"
+  },
+  "error_invalid_input": "Please check what you entered.",
+  "error_not_found_data": "This item no longer exists.",
+  "@error_invalid_input": {
+    "description": "Fallback for a ValidationFailure without a feature-specific message"
+  },
+  "@error_not_found_data": {
+    "description": "Server answered 404 for the requested item"
+  },
+  "example_crud_title_length": "Title must be 1 to 200 characters",
+  "@example_crud_title_length": {
+    "description": "AddTodo rejected the title length"
+  }
+}

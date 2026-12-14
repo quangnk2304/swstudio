@@ -1,0 +1,54 @@
+name: app
+description: App shell. Wires config, DI, router and feature modules.
+publish_to: none
+version: 1.0.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  auth:
+    path: ../../features/auth
+  core:
+    path: ../../packages/core
+  core_network:
+    path: ../../packages/core_network
+  core_storage:
+    path: ../../packages/core_storage
+  core_ui:
+    path: ../../packages/core_ui
+  example_crud:
+    path: ../../features/example_crud
+  feature_flags:
+    path: ../../packages/feature_flags
+  feature_kit:
+    path: ../../packages/feature_kit
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_localizations:
+    sdk: flutter
+  get_it: ^9.3.0
+  go_router: ^18.1.0
+  home:
+    path: ../../features/home
+  l10n:
+    path: ../../packages/l10n
+  logging: ^1.3.0
+  settings:
+    path: ../../features/settings
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  mocktail: ^1.0.5
+  shared_preferences_platform_interface: ^2.4.2
+  test_utils:
+    path: ../../packages/test_utils
+  very_good_analysis: ^11.0.0
+
+flutter:
+  uses-material-design: true

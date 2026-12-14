@@ -1,0 +1,14 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "API" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "API" } } } },
+    "Build" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Bản dựng" } } } },
+    "Environment" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Môi trường" } } } },
+    "Feature Flags" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Cờ tính năng" } } } },
+    "Off" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Tắt" } } } },
+    "On" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Bật" } } } },
+    "Settings" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Cài đặt" } } } },
+    "Version" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Phiên bản" } } } }
+  },
+  "version" : "1.0"
+}

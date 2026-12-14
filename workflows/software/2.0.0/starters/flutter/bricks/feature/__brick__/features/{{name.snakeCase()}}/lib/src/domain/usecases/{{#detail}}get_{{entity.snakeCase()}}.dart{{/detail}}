@@ -1,0 +1,19 @@
+import 'package:core/core.dart';
+import 'package:{{name.snakeCase()}}/src/domain/entities/{{entity.snakeCase()}}.dart';
+import 'package:{{name.snakeCase()}}/src/domain/repositories/{{entity.snakeCase()}}_repository.dart';
+
+class Get{{entity.pascalCase()}} {
+  const new(this._repository);
+
+  /// [ValidationFailure.code] for an empty id.
+  static const emptyId = 'empty_id';
+
+  final {{entity.pascalCase()}}Repository _repository;
+
+  Future<Result<{{entity.pascalCase()}}>> call(String id) {
+    if (id.trim().isEmpty) {
+      return Future.value(const Err(ValidationFailure(emptyId)));
+    }
+    return _repository.getById(id);
+  }
+}

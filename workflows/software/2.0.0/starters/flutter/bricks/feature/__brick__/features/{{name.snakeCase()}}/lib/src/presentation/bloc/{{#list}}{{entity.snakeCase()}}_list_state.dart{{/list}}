@@ -1,0 +1,15 @@
+import 'package:core/core.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:{{name.snakeCase()}}/src/domain/entities/{{entity.snakeCase()}}.dart';
+
+part '{{entity.snakeCase()}}_list_state.freezed.dart';
+
+@freezed
+abstract class {{entity.pascalCase()}}ListState with _${{entity.pascalCase()}}ListState {
+  const factory({
+    @Default(LoadStatus.initial) LoadStatus status,
+    @Default(<{{entity.pascalCase()}}>[]) List<{{entity.pascalCase()}}> items,
+    Failure? failure,
+  }) = _{{entity.pascalCase()}}ListState;
+}

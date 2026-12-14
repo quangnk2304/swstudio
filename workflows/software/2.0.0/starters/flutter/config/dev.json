@@ -1,0 +1,9 @@
+{
+  "FLAVOR": "dev",
+  "APP_NAME": "Template DEV",
+  "API_BASE_URL": "https://dev-api.example.com",
+  "REMOTE_FLAG_PROVIDER": "none",
+  "REMOTE_FLAG_URL": "",
+  "REMOTE_FLAG_TTL_SECONDS": 300,
+  "FLAGS": "{\"auth.mock_api\":true,\"example_crud.mock_api\":true}"
+}

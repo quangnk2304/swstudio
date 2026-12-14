@@ -1,0 +1,59 @@
+{
+  "configurations" : [
+    {
+      "id" : "5F1D2C3B-0000-4000-8000-000000000001",
+      "name" : "Default",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/AppCore",
+        "identifier" : "CoreConfigTests",
+        "name" : "CoreConfigTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/AppCore",
+        "identifier" : "CoreNetworkingTests",
+        "name" : "CoreNetworkingTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/AppFeatures",
+        "identifier" : "FeatureHomeTests",
+        "name" : "FeatureHomeTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/AppFeatures",
+        "identifier" : "FeatureSettingsTests",
+        "name" : "FeatureSettingsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/AppFeatures",
+        "identifier" : "FeatureExampleTests",
+        "name" : "FeatureExampleTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Packages\/AppFeatures",
+        "identifier" : "FeatureAuthTests",
+        "name" : "FeatureAuthTests"
+      }
+    }
+  ],
+  "version" : 1
+}

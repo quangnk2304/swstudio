@@ -1,0 +1,8 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part '{{entity.snakeCase()}}_detail_event.freezed.dart';
+
+@freezed
+sealed class {{entity.pascalCase()}}DetailEvent with _${{entity.pascalCase()}}DetailEvent {
+  const factory requested(String id) = {{entity.pascalCase()}}DetailRequested;
+}

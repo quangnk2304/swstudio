@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "app (dev)",
+      "request": "launch",
+      "type": "dart",
+      "program": "apps/app/lib/main.dart",
+      "args": [
+        "--flavor",
+        "dev",
+        "--dart-define-from-file=config/dev.json"
+      ]
+    },
+    {
+      "name": "app (stg)",
+      "request": "launch",
+      "type": "dart",
+      "program": "apps/app/lib/main.dart",
+      "args": [
+        "--flavor",
+        "stg",
+        "--dart-define-from-file=config/stg.json"
+      ]
+    },
+    {
+      "name": "app (prod)",
+      "request": "launch",
+      "type": "dart",
+      "program": "apps/app/lib/main.dart",
+      "args": [
+        "--flavor",
+        "prod",
+        "--dart-define-from-file=config/prod.json"
+      ]
+    }
+  ]
+}

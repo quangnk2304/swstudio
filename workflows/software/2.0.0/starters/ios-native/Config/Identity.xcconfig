@@ -1,0 +1,5 @@
+// App identity. Single source of truth for bundle ID base, display name and deployment target.
+// Rewritten by Scripts/create-project.sh for generated projects.
+APP_BUNDLE_ID_BASE = com.example.starterapp
+APP_DISPLAY_NAME = StarterApp
+IPHONEOS_DEPLOYMENT_TARGET = 17.0

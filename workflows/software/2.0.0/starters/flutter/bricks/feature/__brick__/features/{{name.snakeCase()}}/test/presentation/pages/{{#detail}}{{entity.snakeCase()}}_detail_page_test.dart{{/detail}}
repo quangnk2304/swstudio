@@ -1,0 +1,37 @@
+import 'package:feature_kit/feature_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:l10n/l10n.dart';
+import 'package:{{name.snakeCase()}}/src/data/datasources/fake_{{entity.snakeCase()}}_remote_data_source.dart';
+import 'package:{{name.snakeCase()}}/src/data/repositories/{{entity.snakeCase()}}_repository_impl.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_bloc.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/pages/{{entity.snakeCase()}}_detail_page.dart';
+
+void main() {
+  Future<void> pump(WidgetTester tester, String id) async {
+    final repo = {{entity.pascalCase()}}RepositoryImpl(Fake{{entity.pascalCase()}}RemoteDataSource());
+    final di = GetIt.asNewInstance()
+      ..registerFactory(() => {{entity.pascalCase()}}DetailBloc(Get{{entity.pascalCase()}}(repo)));
+    await tester.pumpWidget(
+      RepositoryProvider.value(
+        value: di,
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: {{entity.pascalCase()}}DetailPage(id: id),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('shows the item', (tester) async {
+    await pump(tester, '1');
+    expect(find.byKey(const Key('{{name.snakeCase()}}_detail_title')), findsOneWidget);
+  });
+
+  testWidgets('unknown id shows a localized not-found error', (tester) async {
+    await pump(tester, 'missing');
+    expect(find.text('This item no longer exists.'), findsOneWidget);
+  });
+}

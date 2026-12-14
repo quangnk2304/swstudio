@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Environment %@" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Môi trường %@" } } } },
+    "Features" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Tính năng" } } } },
+    "Home" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Trang chủ" } } } },
+    "Welcome to %@" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Chào mừng đến với %@" } } } }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,42 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:core/core.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}_list.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_bloc.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_event.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_state.dart';
+
+import '../../mocks.dart';
+
+void main() {
+  late Mock{{entity.pascalCase()}}Repository repo;
+
+  setUp(() => repo = Mock{{entity.pascalCase()}}Repository());
+
+  {{entity.pascalCase()}}ListBloc build() => {{entity.pascalCase()}}ListBloc(Get{{entity.pascalCase()}}List(repo));
+
+  blocTest<{{entity.pascalCase()}}ListBloc, {{entity.pascalCase()}}ListState>(
+    'requested loads the items',
+    setUp: () => when(repo.getAll).thenAnswer((_) async => const Ok([sample])),
+    build: build,
+    act: (b) => b.add(const {{entity.pascalCase()}}ListEvent.requested()),
+    expect: () => const [
+      {{entity.pascalCase()}}ListState(status: LoadStatus.loading),
+      {{entity.pascalCase()}}ListState(status: LoadStatus.ready, items: [sample]),
+    ],
+  );
+
+  blocTest<{{entity.pascalCase()}}ListBloc, {{entity.pascalCase()}}ListState>(
+    'requested surfaces the failure',
+    setUp: () =>
+        when(repo.getAll).thenAnswer((_) async => const Err(NetworkFailure())),
+    build: build,
+    act: (b) => b.add(const {{entity.pascalCase()}}ListEvent.requested()),
+    expect: () => const [
+      {{entity.pascalCase()}}ListState(status: LoadStatus.loading),
+      {{entity.pascalCase()}}ListState(status: LoadStatus.failure, failure: NetworkFailure()),
+    ],
+  );
+}

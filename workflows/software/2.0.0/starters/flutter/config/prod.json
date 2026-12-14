@@ -1,0 +1,9 @@
+{
+  "FLAVOR": "prod",
+  "APP_NAME": "Template",
+  "API_BASE_URL": "https://api.example.com",
+  "REMOTE_FLAG_PROVIDER": "none",
+  "REMOTE_FLAG_URL": "",
+  "REMOTE_FLAG_TTL_SECONDS": 300,
+  "FLAGS": "{}"
+}

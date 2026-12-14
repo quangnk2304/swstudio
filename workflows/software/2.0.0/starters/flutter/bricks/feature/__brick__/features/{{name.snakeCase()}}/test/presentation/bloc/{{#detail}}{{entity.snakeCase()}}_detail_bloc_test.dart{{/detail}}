@@ -1,0 +1,46 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:core/core.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_bloc.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_event.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_state.dart';
+
+import '../../mocks.dart';
+
+void main() {
+  late Mock{{entity.pascalCase()}}Repository repo;
+
+  setUp(() => repo = Mock{{entity.pascalCase()}}Repository());
+
+  {{entity.pascalCase()}}DetailBloc build() => {{entity.pascalCase()}}DetailBloc(Get{{entity.pascalCase()}}(repo));
+
+  blocTest<{{entity.pascalCase()}}DetailBloc, {{entity.pascalCase()}}DetailState>(
+    'requested loads the item',
+    setUp: () =>
+        when(() => repo.getById('1')).thenAnswer((_) async => const Ok(sample)),
+    build: build,
+    act: (b) => b.add(const {{entity.pascalCase()}}DetailEvent.requested('1')),
+    expect: () => const [
+      {{entity.pascalCase()}}DetailState(status: LoadStatus.loading),
+      {{entity.pascalCase()}}DetailState(status: LoadStatus.ready, item: sample),
+    ],
+  );
+
+  blocTest<{{entity.pascalCase()}}DetailBloc, {{entity.pascalCase()}}DetailState>(
+    'requested surfaces not found',
+    setUp: () => when(() => repo.getById('9')).thenAnswer(
+      (_) async => const Err(ServerFailure('404', statusCode: 404)),
+    ),
+    build: build,
+    act: (b) => b.add(const {{entity.pascalCase()}}DetailEvent.requested('9')),
+    expect: () => [
+      const {{entity.pascalCase()}}DetailState(status: LoadStatus.loading),
+      isA<{{entity.pascalCase()}}DetailState>()
+          .having((s) => s.status, 'status', LoadStatus.failure)
+          .having((s) => s.failure, 'failure', isA<ServerFailure>()),
+    ],
+  );
+}

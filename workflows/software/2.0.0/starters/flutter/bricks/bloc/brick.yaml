@@ -1,0 +1,14 @@
+name: bloc
+description: Bloc + freezed events + freezed state + bloc_test inside an existing feature.
+version: 0.1.0
+environment:
+  mason: ^0.1.0
+vars:
+  feature:
+    type: string
+    description: Existing feature package (e.g. catalog)
+    prompt: Feature?
+  name:
+    type: string
+    description: Bloc name without suffix (e.g. product detail)
+    prompt: Bloc name?

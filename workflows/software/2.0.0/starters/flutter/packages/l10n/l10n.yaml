@@ -1,0 +1,9 @@
+# Run `flutter gen-l10n` in this package (or `melos run l10n`) after editing ARB.
+arb-dir: lib/arb
+template-arb-file: app_en.arb
+output-dir: lib/src/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+required-resource-attributes: true
+format: true

@@ -1,0 +1,31 @@
+{
+  "name": "ai-software-studio",
+  "version": "0.5.0",
+  "description": "Workflow-driven studio for taking an idea to release with explicit state, artifacts and Human Gates.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "swstudio": "dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@inquirer/select": "^5.2.6",
+    "commander": "^15.0.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

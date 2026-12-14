@@ -1,0 +1,502 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000600 /* CoreConfig in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000500 /* CoreConfig */; };
+		A10000000000000000000601 /* CoreNetworking in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000501 /* CoreNetworking */; };
+		A10000000000000000000602 /* CoreUI in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000502 /* CoreUI */; };
+		A10000000000000000000603 /* AppFeatures in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000503 /* AppFeatures */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A10000000000000000000026 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000000C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000004;
+			remoteInfo = StarterApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000001 /* StarterApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StarterApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000016 /* Packages/AppCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Packages/AppCore; sourceTree = "<group>"; };
+		A10000000000000000000017 /* Packages/AppFeatures */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Packages/AppFeatures; sourceTree = "<group>"; };
+		A1000000000000000000001E /* StarterAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StarterAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000740 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		A10000000000000000000741 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
+		A10000000000000000000742 /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A10000000000000000000002 /* Exceptions for "StarterApp" folder in "StarterApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A10000000000000000000004 /* StarterApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000003 /* StarterApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A10000000000000000000002 /* Exceptions for "StarterApp" folder in "StarterApp" target */,
+			);
+			path = StarterApp;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000000A /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001F /* StarterAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StarterAppUITests;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000760 /* TestPlans */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TestPlans;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000761 /* Scripts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Scripts;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000762 /* AI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AI;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000600 /* CoreConfig in Frameworks */,
+				A10000000000000000000601 /* CoreNetworking in Frameworks */,
+				A10000000000000000000602 /* CoreUI in Frameworks */,
+				A10000000000000000000603 /* AppFeatures in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000021 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000009 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000003 /* StarterApp */,
+				A1000000000000000000001F /* StarterAppUITests */,
+				A10000000000000000000016 /* Packages/AppCore */,
+				A10000000000000000000017 /* Packages/AppFeatures */,
+				A1000000000000000000000A /* Config */,
+				A10000000000000000000760 /* TestPlans */,
+				A10000000000000000000761 /* Scripts */,
+				A10000000000000000000762 /* AI */,
+				A10000000000000000000740 /* README.md */,
+				A10000000000000000000741 /* CLAUDE.md */,
+				A10000000000000000000742 /* Makefile */,
+				A1000000000000000000000B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1000000000000000000000B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000001 /* StarterApp.app */,
+				A1000000000000000000001E /* StarterAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000004 /* StarterApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000000E /* Build configuration list for PBXNativeTarget "StarterApp" */;
+			buildPhases = (
+				A10000000000000000000006 /* Sources */,
+				A10000000000000000000005 /* Frameworks */,
+				A10000000000000000000007 /* Resources */,
+				A10000000000000000000008 /* Copy Environment Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000003 /* StarterApp */,
+			);
+			name = StarterApp;
+			packageProductDependencies = (
+				A10000000000000000000500 /* CoreConfig */,
+				A10000000000000000000501 /* CoreNetworking */,
+				A10000000000000000000502 /* CoreUI */,
+				A10000000000000000000503 /* AppFeatures */,
+			);
+			productName = StarterApp;
+			productReference = A10000000000000000000001 /* StarterApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000020 /* StarterAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000024 /* Build configuration list for PBXNativeTarget "StarterAppUITests" */;
+			buildPhases = (
+				A10000000000000000000022 /* Sources */,
+				A10000000000000000000021 /* Frameworks */,
+				A10000000000000000000023 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10000000000000000000027 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A1000000000000000000001F /* StarterAppUITests */,
+			);
+			name = StarterAppUITests;
+			packageProductDependencies = (
+			);
+			productName = StarterAppUITests;
+			productReference = A1000000000000000000001E /* StarterAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1000000000000000000000C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					A10000000000000000000004 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					A10000000000000000000020 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = A10000000000000000000004;
+					};
+				};
+			};
+			buildConfigurationList = A1000000000000000000000D /* Build configuration list for PBXProject "StarterApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				vi,
+				Base,
+			);
+			mainGroup = A10000000000000000000009;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A10000000000000000000014 /* XCLocalSwiftPackageReference "Packages/AppCore" */,
+				A10000000000000000000015 /* XCLocalSwiftPackageReference "Packages/AppFeatures" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A1000000000000000000000B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000004 /* StarterApp */,
+				A10000000000000000000020 /* StarterAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000023 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A10000000000000000000008 /* Copy Environment Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Scripts/copy-environment-resources.sh",
+				"$(SRCROOT)/Config/Resources/AppConfig/AppConfig-$(APP_ENVIRONMENT).json",
+			);
+			name = "Copy Environment Resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppConfig.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/copy-environment-resources.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A10000000000000000000027 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000004 /* StarterApp */;
+			targetProxy = A10000000000000000000026 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000200 /* Debug-Dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = "Debug-Dev";
+		};
+		A10000000000000000000201 /* Release-Dev */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = "Release-Dev";
+		};
+		A10000000000000000000202 /* Debug-Staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = "Debug-Staging";
+		};
+		A10000000000000000000203 /* Release-Staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = "Release-Staging";
+		};
+		A10000000000000000000204 /* Debug-Production */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = "Debug-Production";
+		};
+		A10000000000000000000205 /* Release-Production */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = "Release-Production";
+		};
+		A10000000000000000000300 /* Debug-Dev */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = "Builds/Debug-Dev.xcconfig";
+			buildSettings = {
+			};
+			name = "Debug-Dev";
+		};
+		A10000000000000000000301 /* Release-Dev */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = "Builds/Release-Dev.xcconfig";
+			buildSettings = {
+			};
+			name = "Release-Dev";
+		};
+		A10000000000000000000302 /* Debug-Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = "Builds/Debug-Staging.xcconfig";
+			buildSettings = {
+			};
+			name = "Debug-Staging";
+		};
+		A10000000000000000000303 /* Release-Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = "Builds/Release-Staging.xcconfig";
+			buildSettings = {
+			};
+			name = "Release-Staging";
+		};
+		A10000000000000000000304 /* Debug-Production */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = "Builds/Debug-Production.xcconfig";
+			buildSettings = {
+			};
+			name = "Debug-Production";
+		};
+		A10000000000000000000305 /* Release-Production */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = "Builds/Release-Production.xcconfig";
+			buildSettings = {
+			};
+			name = "Release-Production";
+		};
+		A10000000000000000000400 /* Debug-Dev */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = Builds/UITests.xcconfig;
+			buildSettings = {
+			};
+			name = "Debug-Dev";
+		};
+		A10000000000000000000401 /* Release-Dev */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = Builds/UITests.xcconfig;
+			buildSettings = {
+			};
+			name = "Release-Dev";
+		};
+		A10000000000000000000402 /* Debug-Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = Builds/UITests.xcconfig;
+			buildSettings = {
+			};
+			name = "Debug-Staging";
+		};
+		A10000000000000000000403 /* Release-Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = Builds/UITests.xcconfig;
+			buildSettings = {
+			};
+			name = "Release-Staging";
+		};
+		A10000000000000000000404 /* Debug-Production */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = Builds/UITests.xcconfig;
+			buildSettings = {
+			};
+			name = "Debug-Production";
+		};
+		A10000000000000000000405 /* Release-Production */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A1000000000000000000000A /* Config */;
+			baseConfigurationReferenceRelativePath = Builds/UITests.xcconfig;
+			buildSettings = {
+			};
+			name = "Release-Production";
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000000000000000000000D /* Build configuration list for PBXProject "StarterApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000200 /* Debug-Dev */,
+				A10000000000000000000201 /* Release-Dev */,
+				A10000000000000000000202 /* Debug-Staging */,
+				A10000000000000000000203 /* Release-Staging */,
+				A10000000000000000000204 /* Debug-Production */,
+				A10000000000000000000205 /* Release-Production */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release-Production";
+		};
+		A1000000000000000000000E /* Build configuration list for PBXNativeTarget "StarterApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000300 /* Debug-Dev */,
+				A10000000000000000000301 /* Release-Dev */,
+				A10000000000000000000302 /* Debug-Staging */,
+				A10000000000000000000303 /* Release-Staging */,
+				A10000000000000000000304 /* Debug-Production */,
+				A10000000000000000000305 /* Release-Production */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release-Production";
+		};
+		A10000000000000000000024 /* Build configuration list for PBXNativeTarget "StarterAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000400 /* Debug-Dev */,
+				A10000000000000000000401 /* Release-Dev */,
+				A10000000000000000000402 /* Debug-Staging */,
+				A10000000000000000000403 /* Release-Staging */,
+				A10000000000000000000404 /* Debug-Production */,
+				A10000000000000000000405 /* Release-Production */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release-Production";
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A10000000000000000000014 /* XCLocalSwiftPackageReference "Packages/AppCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AppCore;
+		};
+		A10000000000000000000015 /* XCLocalSwiftPackageReference "Packages/AppFeatures" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AppFeatures;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000500 /* CoreConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreConfig;
+		};
+		A10000000000000000000501 /* CoreNetworking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreNetworking;
+		};
+		A10000000000000000000502 /* CoreUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoreUI;
+		};
+		A10000000000000000000503 /* AppFeatures */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AppFeatures;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A1000000000000000000000C /* Project object */;
+}

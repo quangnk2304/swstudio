@@ -1,0 +1,9 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Home" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Trang chủ" } } } },
+    "Settings" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Cài đặt" } } } },
+    "Unavailable" : { "localizations" : { "vi" : { "stringUnit" : { "state" : "translated", "value" : "Không khả dụng" } } } }
+  },
+  "version" : "1.0"
+}

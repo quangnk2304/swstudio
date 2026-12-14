@@ -1,0 +1,100 @@
+# Software Hotfix workflow 2.0.0 (D-067, D-112): `swstudio change new --profile hotfix`.
+# Only the release gate; files live in docs/changes/{change}/ like any change.
+id: software-hotfix
+name: Software Hotfix
+version: 2.0.0
+schema_version: 1
+requires: swstudio >=0.5
+kind: change
+description: "An urgent fix to a released product: reproduce, fix with a regression test, review, release."
+initial_stage: reproduce
+# Design tools the Human may pick per project (D-107); each has an adapter skill in Claude Code.
+design_providers:
+  - id: claude-design
+    skill: swstudio-design-claude
+    description: Design System and Design artifacts on claude.ai, commented from the phone; designs leave the machine.
+  - id: stitch
+    skill: swstudio-design-stitch
+    description: The Human designs in Google Stitch; exported through a connected Stitch MCP or by hand; designs leave the machine.
+  - id: local-model
+    skill: swstudio-design-local
+    description: A model on this machine draws every screen and state with a workflow kit; redraws cost no Claude tokens; nothing leaves the machine.
+  - id: manual
+    skill: swstudio-design-manual
+    description: The Human brings tokens and screen images from any tool; nothing leaves the machine.
+stages:
+  - id: reproduce
+    name: Reproduce
+    purpose: Reproduce the defect, find its cause and the REQ it breaks.
+    agent: implementer
+    instruction: instructions/reproduce.md
+    context:
+      - docs/spec/requirements.md
+      - docs/spec/tech.md
+    outputs:
+      - "docs/changes/{change}/defect.md"
+    checks:
+      docs/changes/{change}/defect.md:
+        summary_max_lines: 30
+        decision_lines: true
+    next: fix
+  - id: fix
+    name: Fix
+    purpose: Write a failing regression test, then the smallest fix that makes it pass.
+    agent: implementer
+    instruction: instructions/fix.md
+    context:
+      - "docs/changes/{change}/defect.md"
+      - docs/spec/tech.md
+      - docs/spec/commands.yaml
+    requires:
+      - "docs/changes/{change}/defect.md"
+    outputs:
+      - "docs/changes/{change}/fix-report.md"
+    checks:
+      docs/changes/{change}/fix-report.md:
+        summary_max_lines: 30
+        decision_lines: true
+    next: review
+  - id: review
+    name: Review
+    purpose: Review the fix, run the full test suite and a security check of the touched code.
+    agent: reviewer
+    instruction: instructions/review.md
+    context:
+      - "docs/changes/{change}/defect.md"
+      - "docs/changes/{change}/fix-report.md"
+      - docs/spec/commands.yaml
+    requires:
+      - "docs/changes/{change}/fix-report.md"
+    outputs:
+      - "docs/changes/{change}/review.md"
+    checks:
+      docs/changes/{change}/review.md:
+        summary_max_lines: 30
+        decision_lines: true
+    next: release
+  - id: release
+    name: Release
+    purpose: Prepare the patch release and record the fix in the living spec where needed.
+    agent: release-engineer
+    instruction: instructions/release.md
+    context:
+      - "docs/changes/{change}/defect.md"
+      - "docs/changes/{change}/review.md"
+      - docs/spec/requirements.md
+    requires:
+      - "docs/changes/{change}/review.md"
+    outputs:
+      - "docs/changes/{change}/release-notes.md"
+    checks:
+      docs/changes/{change}/release-notes.md:
+        summary_max_lines: 30
+        decision_lines: true
+    gate:
+      id: release
+      required: true
+      checklist:
+        - The regression test fails without the fix and passes with it
+        - The version is a patch bump
+        - You submitted or deployed it yourself

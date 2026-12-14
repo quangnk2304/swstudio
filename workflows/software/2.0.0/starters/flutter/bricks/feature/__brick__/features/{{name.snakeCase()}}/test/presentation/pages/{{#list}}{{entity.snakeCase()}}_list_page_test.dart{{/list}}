@@ -1,0 +1,31 @@
+import 'package:feature_kit/feature_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:l10n/l10n.dart';
+import 'package:{{name.snakeCase()}}/src/data/datasources/fake_{{entity.snakeCase()}}_remote_data_source.dart';
+import 'package:{{name.snakeCase()}}/src/data/repositories/{{entity.snakeCase()}}_repository_impl.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}_list.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_bloc.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/pages/{{entity.snakeCase()}}_list_page.dart';
+
+void main() {
+  testWidgets('shows items from the fake API', (tester) async {
+    final repo = {{entity.pascalCase()}}RepositoryImpl(Fake{{entity.pascalCase()}}RemoteDataSource());
+    final di = GetIt.asNewInstance()
+      ..registerFactory(() => {{entity.pascalCase()}}ListBloc(Get{{entity.pascalCase()}}List(repo)));
+    await tester.pumpWidget(
+      RepositoryProvider.value(
+        value: di,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: {{entity.pascalCase()}}ListPage(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byType(ListTile),
+      findsNWidgets(Fake{{entity.pascalCase()}}RemoteDataSource.items.length),
+    );
+  });
+}

@@ -1,0 +1,9 @@
+{
+  "apiBaseURL" : "https:\/\/api-staging.example.com",
+  "environment" : "Staging",
+  "flags" : {
+    "auth" : true,
+    "example" : true
+  },
+  "schemaVersion" : 1
+}

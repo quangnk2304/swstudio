@@ -1,0 +1,9 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part '{{entity.snakeCase()}}_list_event.freezed.dart';
+
+@freezed
+sealed class {{entity.pascalCase()}}ListEvent with _${{entity.pascalCase()}}ListEvent {
+  /// First load, pull to refresh and retry.
+  const factory requested() = {{entity.pascalCase()}}ListRequested;
+}

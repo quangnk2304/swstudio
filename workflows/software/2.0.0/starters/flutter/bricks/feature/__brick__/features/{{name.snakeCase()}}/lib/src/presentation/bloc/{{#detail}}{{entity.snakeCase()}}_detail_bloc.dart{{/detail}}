@@ -1,0 +1,28 @@
+import 'package:core/core.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_event.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_state.dart';
+
+class {{entity.pascalCase()}}DetailBloc extends Bloc<{{entity.pascalCase()}}DetailEvent, {{entity.pascalCase()}}DetailState> {
+  new(this._get) : super(const {{entity.pascalCase()}}DetailState()) {
+    on<{{entity.pascalCase()}}DetailRequested>(_onRequested, transformer: restartable());
+  }
+
+  final Get{{entity.pascalCase()}} _get;
+
+  Future<void> _onRequested(
+    {{entity.pascalCase()}}DetailRequested event,
+    Emitter<{{entity.pascalCase()}}DetailState> emit,
+  ) async {
+    emit(state.copyWith(status: LoadStatus.loading, failure: null));
+    final result = await _get(event.id);
+    emit(switch (result) {
+      Ok(:final value) => {{entity.pascalCase()}}DetailState(status: LoadStatus.ready, item: value),
+      Err(:final failure) => state.copyWith(
+        status: LoadStatus.failure,
+        failure: failure,
+      ),
+    });
+  }
+}

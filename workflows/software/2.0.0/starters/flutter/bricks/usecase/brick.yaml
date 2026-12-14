@@ -1,0 +1,22 @@
+name: usecase
+description: Use case + test inside an existing feature. Add the repository method it calls.
+version: 0.1.0
+environment:
+  mason: ^0.1.0
+vars:
+  feature:
+    type: string
+    description: Existing feature package (e.g. catalog)
+    prompt: Feature?
+  name:
+    type: string
+    description: Use case name, verb first (e.g. archive product)
+    prompt: Use case name?
+  method:
+    type: string
+    description: Repository method it calls, camelCase (e.g. setFavorite)
+    prompt: Repository method?
+  repository:
+    type: string
+    description: Repository it calls, without suffix (e.g. product)
+    prompt: Repository (entity)?

@@ -1,0 +1,5 @@
+// Staging environment. Derived from Identity.xcconfig only.
+APP_ENVIRONMENT = Staging
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_ID_BASE).staging
+INFOPLIST_KEY_CFBundleDisplayName = $(APP_DISPLAY_NAME)Staging
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-Staging

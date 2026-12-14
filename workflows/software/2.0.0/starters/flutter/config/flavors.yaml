@@ -1,0 +1,43 @@
+# Single source of truth for environments.
+# After editing run `melos run flavors`, then rebuild the app.
+#
+# Generated from this file (do not edit by hand):
+#   config/<flavor>.json                       dart-defines read by AppConfig
+#   apps/app/android/app/build.gradle.kts      productFlavors block
+#   apps/app/ios/Flutter/Flavors/<flavor>.xcconfig
+#   .vscode/launch.json
+#
+# Adding or removing a flavor also creates Xcode build configurations and
+# schemes (needs the `xcodeproj` Ruby gem, bundled with CocoaPods).
+
+flavors:
+  dev:
+    appName: Template DEV
+    applicationId: com.example.template.dev # Android
+    bundleId: com.example.template.dev # iOS
+    apiBaseUrl: https://dev-api.example.com
+    remoteFlags:
+      provider: none # none | json | firebase
+      # url: https://cdn.example.com/flags-dev.json  (required for json)
+      # ttlSeconds: 300
+    flags: # local defaults; remote and dev overrides win
+      auth.mock_api: true
+      example_crud.mock_api: true
+
+  stg:
+    appName: Template STG
+    applicationId: com.example.template.stg
+    bundleId: com.example.template.stg
+    apiBaseUrl: https://stg-api.example.com
+    remoteFlags:
+      provider: none
+    flags: {}
+
+  prod:
+    appName: Template
+    applicationId: com.example.template
+    bundleId: com.example.template
+    apiBaseUrl: https://api.example.com
+    remoteFlags:
+      provider: none
+    flags: {}

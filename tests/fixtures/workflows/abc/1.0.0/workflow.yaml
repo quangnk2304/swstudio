@@ -1,0 +1,40 @@
+# Generic fixture: A → B (Human Gate) → C. Proves Core needs no domain knowledge.
+id: abc
+name: ABC Test Workflow
+version: 1.0.0
+schema_version: 1
+requires: swstudio >=0.4
+initial_stage: a
+
+bootstrap:
+  inputs:
+    - id: brief
+      label: Describe the brief
+      required: true
+      artifact: a.md
+
+stages:
+  - id: a
+    name: Stage A
+    outputs:
+      - a.md
+    next: b
+
+  - id: b
+    name: Stage B
+    requires:
+      - a.md
+    outputs:
+      - out/b.md
+    gate:
+      id: b-review
+      checklist:
+        - B says what it decides
+    next: c
+
+  - id: c
+    name: Stage C
+    requires:
+      - out/b.md
+    outputs:
+      - c.md

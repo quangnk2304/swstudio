@@ -1,0 +1,92 @@
+name: flutter_template_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.7
+  # Floor: Flutter 3.47.8 removes the compromised eMudhra intermediate CA roots from dart:io.
+  flutter: ">=3.47.8"
+
+workspace:
+  - packages/*
+  - apps/*
+  - features/*
+
+dev_dependencies:
+  melos: ^8.9.0
+  test: ^1.31.1
+  very_good_analysis: ^11.0.0
+  yaml: ^3.1.4
+
+melos:
+  name: flutter_template
+  scripts:
+    setup:
+      run: dart pub get && mason get
+      description: First command after cloning. Fetches packages and mason bricks.
+    format:
+      run: dart format --set-exit-if-changed apps features packages test tool
+      description: Fail if any file is not formatted.
+    analyze:
+      run: dart analyze --fatal-infos .
+      description: Analyze the whole workspace.
+    l10n:
+      exec:
+        command: flutter gen-l10n
+      packageFilters:
+        fileExists: l10n.yaml
+      description: Regenerate AppLocalizations from ARB files.
+    gen:
+      exec:
+        command: dart run build_runner build -d
+        concurrency: 1
+      packageFilters:
+        dependsOn: build_runner
+      description: Run build_runner in every package that uses it.
+    test:
+      run: melos run test:dart && melos run test:flutter && dart test test
+      description: Run every test in the workspace, including tool tests.
+    test:dart:
+      exec:
+        command: dart test --coverage=coverage
+        concurrency: 4
+      packageFilters:
+        dirExists: test
+        flutter: false
+        ignore: flutter_template_workspace
+    test:flutter:
+      exec:
+        command: flutter test --coverage
+        concurrency: 4
+      packageFilters:
+        dirExists: test
+        flutter: true
+    flavors:
+      run: dart run tool/sync_flavors.dart
+      description: Regenerate env files from config/flavors.yaml.
+    build:smoke:
+      run: >-
+        cd apps/app &&
+        flutter build apk --debug --flavor dev --dart-define-from-file=../../config/dev.json &&
+        flutter build ios --debug --no-codesign --flavor dev --dart-define-from-file=../../config/dev.json
+      description: Compile the dev flavor for Android and iOS.
+    test:e2e:
+      run: >-
+        cd apps/app &&
+        flutter test integration_test --flavor dev
+        --dart-define-from-file=../../config/dev.json
+        ${E2E_DEVICE:+-d $E2E_DEVICE}
+      description: >-
+        Run the integration self-test. With several devices booted, pick one:
+        E2E_DEVICE=<udid> melos run test:e2e
+    verify:full:
+      run: melos run verify && melos run build:smoke
+      description: verify plus native builds. Run before a release or PR.
+    arch:
+      run: dart run tool/check_architecture.dart
+      description: Enforce layer and cross-feature import rules.
+    coverage:
+      run: dart run tool/check_coverage.dart
+      description: Feature domain/data/bloc line coverage >= 80% (after test).
+    verify:
+      run: melos run format && melos run analyze && melos run arch && melos run test && melos run coverage
+      description: Definition of done. Must pass before a task is finished.

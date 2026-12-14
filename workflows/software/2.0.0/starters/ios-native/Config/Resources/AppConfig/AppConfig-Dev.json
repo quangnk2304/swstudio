@@ -1,0 +1,9 @@
+{
+  "apiBaseURL" : "https:\/\/api-dev.example.com",
+  "environment" : "Dev",
+  "flags" : {
+    "auth" : true,
+    "example" : true
+  },
+  "schemaVersion" : 1
+}

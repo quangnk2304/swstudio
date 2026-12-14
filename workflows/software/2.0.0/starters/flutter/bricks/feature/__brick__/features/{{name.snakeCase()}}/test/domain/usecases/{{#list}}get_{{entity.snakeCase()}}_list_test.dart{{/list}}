@@ -1,0 +1,14 @@
+import 'package:core/core.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}_list.dart';
+
+import '../../mocks.dart';
+
+void main() {
+  test('delegates to repository', () async {
+    final repo = Mock{{entity.pascalCase()}}Repository();
+    when(repo.getAll).thenAnswer((_) async => const Ok([sample]));
+    expect(await Get{{entity.pascalCase()}}List(repo)(), const Ok([sample]));
+  });
+}

@@ -1,0 +1,24 @@
+name: feature
+description: Clean-architecture feature package (domain/data/presentation, flags, tests).
+version: 0.1.0
+environment:
+  mason: ^0.1.0
+vars:
+  name:
+    type: string
+    description: Feature package name, snake_case (e.g. catalog)
+    prompt: Feature name?
+  entity:
+    type: string
+    description: Main entity, singular (e.g. product)
+    prompt: Main entity?
+  list:
+    type: boolean
+    description: List screen at /<name> with a home menu entry
+    default: true
+    prompt: List screen?
+  detail:
+    type: boolean
+    description: Detail screen at /<name>/:id (list items open it)
+    default: true
+    prompt: Detail screen?

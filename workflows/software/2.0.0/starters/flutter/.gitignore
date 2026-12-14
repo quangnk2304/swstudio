@@ -1,0 +1,22 @@
+.DS_Store
+.dart_tool/
+.idea/
+*.iml
+build/
+coverage/
+pubspec_overrides.yaml
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Flutter/ephemeral/
+**/android/.gradle/
+**/android/local.properties
+.mason/
+
+# FVM Version Cache
+.fvm/
+mason-lock.json
+bricks/*/hooks/.dart_tool/
+bricks/*/hooks/pubspec.lock
+
+# Claude Code worktrees (per-machine)
+.claude/worktrees/

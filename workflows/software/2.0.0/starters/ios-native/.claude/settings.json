@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(make setup)",
+      "Bash(make validate)",
+      "Bash(make build ENV=dev)",
+      "Bash(make build ENV=staging)",
+      "Bash(make build ENV=production)",
+      "Bash(make test ENV=dev)",
+      "Bash(make test ENV=staging)",
+      "Bash(make test ENV=production)",
+      "Bash(make test-ui ENV=dev)",
+      "Bash(make test-ui ENV=staging)",
+      "Bash(make test-ui ENV=production)",
+      "Bash(make build ENV=production MODE=Release)",
+      "Bash(make test ENV=dev DERIVED_DATA=/private/tmp/StarterAppDerivedData)",
+      "Bash(make test-ui ENV=dev DERIVED_DATA=/private/tmp/StarterAppDerivedData)",
+      "Bash(Scripts/validate.sh:*)",
+      "Bash(./Scripts/validate.sh:*)",
+      "Bash(Scripts/create-feature.sh:*)",
+      "Bash(./Scripts/create-feature.sh:*)",
+      "Bash(Scripts/normalize-name.sh:*)",
+      "Bash(./Scripts/normalize-name.sh:*)",
+      "Bash(xcodebuild -list:*)",
+      "Bash(xcodebuild -version)",
+      "Bash(xcodebuild -showBuildSettings:*)",
+      "Bash(xcrun simctl list:*)",
+      "Bash(xcrun simctl boot:*)",
+      "Bash(plutil -lint:*)",
+      "Bash(plutil -p:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git branch --show-current)",
+      "Bash(git add:*)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git branch -D:*)",
+      "Bash(make archive:*)",
+      "Bash(make clean)",
+      "Bash(Scripts/remove-feature.sh:*)",
+      "Bash(./Scripts/remove-feature.sh:*)",
+      "Edit(**/*.pbxproj)",
+      "Write(**/*.pbxproj)",
+      "Edit(**/*.xcscheme)",
+      "Write(**/*.xcscheme)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(rm -rf ~:*)",
+      "Bash(sudo:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

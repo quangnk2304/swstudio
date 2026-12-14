@@ -1,0 +1,11 @@
+import 'package:core/core.dart';
+import 'package:{{name.snakeCase()}}/src/domain/entities/{{entity.snakeCase()}}.dart';
+import 'package:{{name.snakeCase()}}/src/domain/repositories/{{entity.snakeCase()}}_repository.dart';
+
+class Get{{entity.pascalCase()}}List {
+  const new(this._repository);
+
+  final {{entity.pascalCase()}}Repository _repository;
+
+  Future<Result<List<{{entity.pascalCase()}}>>> call() => _repository.getAll();
+}

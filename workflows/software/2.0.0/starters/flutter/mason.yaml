@@ -1,0 +1,10 @@
+# Code generators. Run from the workspace root, e.g.
+#   mason make feature --name catalog --entity product
+#   dart run tool/register_feature.dart catalog
+bricks:
+  feature:
+    path: bricks/feature
+  usecase:
+    path: bricks/usecase
+  bloc:
+    path: bricks/bloc

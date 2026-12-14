@@ -1,0 +1,45 @@
+import 'package:core_ui/core_ui.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:flutter/material.dart';
+import 'package:l10n/l10n.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_bloc.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_event.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_detail_state.dart';
+
+class {{entity.pascalCase()}}DetailPage extends StatelessWidget {
+  const new({required this.id, super.key});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) =>
+        context.di<{{entity.pascalCase()}}DetailBloc>()..add({{entity.pascalCase()}}DetailEvent.requested(id)),
+    child: BlocBuilder<{{entity.pascalCase()}}DetailBloc, {{entity.pascalCase()}}DetailState>(
+      builder: (context, state) => Scaffold(
+        appBar: AppBar(
+          title: Text(state.item?.title ?? context.l10n.{{name.snakeCase()}}_title),
+        ),
+        body: switch (state.status) {
+          LoadStatus.initial || LoadStatus.loading => const LoadingView(),
+          LoadStatus.failure => ErrorView.failure(
+            state.failure!,
+            onRetry: () => context.read<{{entity.pascalCase()}}DetailBloc>().add(
+              {{entity.pascalCase()}}DetailEvent.requested(id),
+            ),
+          ),
+          LoadStatus.ready => ListView(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            children: [
+              Text(
+                state.item!.title,
+                key: const Key('{{name.snakeCase()}}_detail_title'),
+                style: context.textTheme.headlineSmall,
+              ),
+            ],
+          ),
+        },
+      ),
+    ),
+  );
+}

@@ -1,0 +1,4 @@
+#include "../Identity.xcconfig"
+#include "../Shared.xcconfig"
+#include "../Modes/Debug.xcconfig"
+#include "../Environments/Staging.xcconfig"

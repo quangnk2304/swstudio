@@ -1,0 +1,29 @@
+import 'package:core/core.dart';
+import 'package:feature_kit/feature_kit.dart';
+import 'package:{{name.snakeCase()}}/src/domain/usecases/get_{{entity.snakeCase()}}_list.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_event.dart';
+import 'package:{{name.snakeCase()}}/src/presentation/bloc/{{entity.snakeCase()}}_list_state.dart';
+
+class {{entity.pascalCase()}}ListBloc extends Bloc<{{entity.pascalCase()}}ListEvent, {{entity.pascalCase()}}ListState> {
+  new(this._getList) : super(const {{entity.pascalCase()}}ListState()) {
+    // A new request (refresh, retry) cancels the running one.
+    on<{{entity.pascalCase()}}ListRequested>(_onRequested, transformer: restartable());
+  }
+
+  final Get{{entity.pascalCase()}}List _getList;
+
+  Future<void> _onRequested(
+    {{entity.pascalCase()}}ListRequested event,
+    Emitter<{{entity.pascalCase()}}ListState> emit,
+  ) async {
+    emit(state.copyWith(status: LoadStatus.loading, failure: null));
+    final result = await _getList();
+    emit(switch (result) {
+      Ok(:final value) => {{entity.pascalCase()}}ListState(status: LoadStatus.ready, items: value),
+      Err(:final failure) => state.copyWith(
+        status: LoadStatus.failure,
+        failure: failure,
+      ),
+    });
+  }
+}

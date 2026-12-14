@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": "iOS",
+  "description": "iPhone 16 Pro frame (393x852 pt) with native iOS 18 components, after Apple's Human Interface Guidelines.",
+  "stylesheet": "kit.css",
+  "guide": "KIT.md",
+  "sprite": "icons.svg",
+  "frame": { "class": "phone", "width": 413, "height": 872, "dark_class": "dark" },
+  "macros": [
+    {
+      "pattern": "<div class=\"statusbar\">\\s*</div>",
+      "html": "<div class=\"statusbar\"><span>9:41</span><span class=\"sys\"><svg class=\"ic sm\"><use href=\"#i-signal\"/></svg><svg class=\"ic sm\"><use href=\"#i-wifi\"/></svg><svg class=\"ic\" style=\"width:27px;height:13px;stroke-width:1.2\"><use href=\"#i-battery\"/></svg></span></div>"
+    }
+  ],
+  "tokens": {
+    "--tint": ["color.primary", "color.brand", "color.tint", "color.light.primary"],
+    "--accent": ["color.accent", "color.secondary", "color.light.accent"],
+    "--bg": ["color.background", "color.bg", "color.light.background"],
+    "--surface": ["color.surface", "color.light.surface"],
+    "--label": ["color.on-surface", "color.on-background", "color.text", "color.label", "color.light.on-surface"],
+    "--label2": ["color.on-surface-variant", "color.text-secondary", "color.secondary-label", "color.muted", "color.light.on-surface-variant"],
+    "--success": ["color.success", "color.positive"],
+    "--danger": ["color.danger", "color.error", "color.destructive"],
+    "--font": ["font.family.body", "font.body", "typography.font-family.body", "typography.family.body", "fontFamily.body"],
+    "--r-card": ["radius.card", "radius.lg", "radius.large", "radius.l"],
+    "--r-button": ["radius.button", "radius.md", "radius.medium", "radius.m"]
+  },
+  "dark_tokens": {
+    "--tint": ["color.dark.primary"],
+    "--bg": ["color.dark.background"],
+    "--surface": ["color.dark.surface"],
+    "--label": ["color.dark.on-surface", "color.dark.text"],
+    "--label2": ["color.dark.on-surface-variant", "color.dark.text-secondary"]
+  },
+  "layout": {
+    "bars": [".statusbar", ".tabbar", ".home-indicator", ".bottom-bar"],
+    "must_fit": [".sheet", ".bottom-bar", ".live-activity"],
+    "overlays": [".sheet-overlay"]
+  }
+}
